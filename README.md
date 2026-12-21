@@ -73,7 +73,7 @@ The fastest path for Claude Code users, no extra tooling required:
 /plugin install ai-skills@ai-skills
 ```
 
-All 25 skills install as a single plugin; update later with `/plugin marketplace update ai-skills`.
+All 26 skills install as a single plugin; update later with `/plugin marketplace update ai-skills`.
 
 ### Any Agent — `skills` CLI
 
@@ -82,7 +82,7 @@ All 25 skills install as a single plugin; update later with `/plugin marketplace
 ### Install Skills
 
 ```bash
-# Browse all 25 available skills
+# Browse all 26 available skills
 npx skills add sanjay3290/ai-skills --list
 
 # Install a single skill (auto-detects your agent)

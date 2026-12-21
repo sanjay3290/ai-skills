@@ -21,7 +21,7 @@ Or invoke the skill where your agent supports it:
 /ac-verify https://dev.azure.com/MyOrganization/MyProject/_workitems/edit/123 --pr 42 --post
 ```
 
-These are agent prompts, not shell commands. Provide repository context when a PR number is ambiguous. `--post` requests a table comment on the specified work item; otherwise no external write is made. Posting depends on a connector/API operation with a supported comment format. If unavailable, the agent keeps a local report and explains the limitation.
+These are agent prompts, not shell commands. Provide repository context when a PR number is ambiguous. `--post` prepares a table comment and shows the exact destination and full comment before sending. Nothing is posted unless you explicitly confirm that preview. A changed draft or destination needs a new confirmation. Posting depends on a connector/API operation with a supported comment format. If unavailable, the agent keeps a local report and explains the limitation.
 
 ## Meaning of results
 
