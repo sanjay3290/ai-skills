@@ -31,6 +31,7 @@ A collection of portable skills for AI coding assistants. Works with all major A
 | [postgres](skills/postgres/) | Read-only PostgreSQL queries with defense-in-depth security |
 | [mysql](skills/mysql/) | Read-only MySQL queries with session-level write protection |
 | [mssql](skills/mssql/) | Read-only Microsoft SQL Server queries with query validation security |
+| [gemini-api](skills/gemini-api/) | Call the Gemini API from the shell with Google's `gemini-api` CLI — text, image generation and editing, TTS, music, video, document/audio/video analysis, transcription, and background managed agents (Deep Research) |
 | [imagen](skills/imagen/) | AI image generation using Google Gemini (cross-platform) |
 | [deep-research](skills/deep-research/) | Autonomous multi-step research using Gemini Deep Research Agent |
 | [outline](skills/outline/) | Search, read, and manage Outline wiki documents |
@@ -45,6 +46,7 @@ A collection of portable skills for AI coding assistants. Works with all major A
 | [ac-verify](skills/ac-verify/) | Verify Azure DevOps acceptance criteria and linked test cases against code and execution evidence; optionally post a coverage report |
 | [apple-container](skills/apple-container/) | Build, run, and manage OCI/Linux containers as lightweight VMs on Apple-silicon macOS with Apple's `container` CLI — no Docker daemon |
 | [telegram](skills/telegram/) | Send Telegram messages, files, and alerts via bot; ask-and-wait approvals with inline buttons; multi-bot and multi-target routing; Claude Code hook integration |
+| [whatsapp](skills/whatsapp/) | Send and receive WhatsApp messages as a linked companion device via pywhats — QR pairing, text and images, group chat, read receipts, and a JSON event stream (unofficial client, not the Business/Cloud API) |
 
 ### Google Workspace Skills
 
