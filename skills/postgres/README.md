@@ -73,5 +73,5 @@ python3 scripts/query.py --db prod --query "SELECT * FROM users" --limit 100
 ## Requirements
 
 ```bash
-pip install psycopg2-binary
+pip install -r requirements.txt
 ```

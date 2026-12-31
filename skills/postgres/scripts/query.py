@@ -6,7 +6,6 @@ Connects to configured databases and executes SELECT queries only.
 
 import json
 import os
-import re
 import stat
 import sys
 import argparse
@@ -15,8 +14,9 @@ from typing import Optional
 
 try:
     import psycopg2
+    from pglast import Error, ast, parse_sql
 except ImportError:
-    print("Error: psycopg2 not installed. Run: pip install psycopg2-binary")
+    print("Error: Missing dependency. Run: pip install -r requirements.txt")
     sys.exit(1)
 
 # Constants
@@ -32,18 +32,26 @@ CONNECTION_TIMEOUT_SEC = 10
 NULL_DISPLAY = "<NULL>"
 
 
-def is_read_only(query: str) -> bool:
-    """Basic client-side check. Primary protection is readonly=True session."""
-    query_upper = query.upper().strip()
-    safe_starts = ('SELECT', 'SHOW', 'DESCRIBE', 'EXPLAIN', 'WITH', '\\D')
-    return any(query_upper.startswith(cmd) for cmd in safe_starts)
+def prepare_query(query: str, limit: Optional[int]) -> str:
+    """Inspect the outer statement without rewriting literals or nested queries."""
+    try:
+        statements = parse_sql(query)
+    except Error as exc:
+        raise ValueError(f"Invalid PostgreSQL statement: {exc}") from exc
+    if len(statements) != 1:
+        raise ValueError("Execute exactly one statement at a time.")
 
+    raw = statements[0]
+    if isinstance(raw.stmt, (ast.VariableShowStmt, ast.ExplainStmt)):
+        return query
+    if not isinstance(raw.stmt, ast.SelectStmt) or raw.stmt.intoClause:
+        raise ValueError("Only SELECT, SHOW and EXPLAIN are supported.")
 
-def validate_single_statement(query: str) -> bool:
-    """Check query contains only one statement."""
-    # Remove trailing semicolon and whitespace, then check for remaining semicolons
-    clean = query.rstrip().rstrip(';')
-    return ';' not in clean
+    if limit and raw.stmt.limitCount is None:
+        # Stop before a terminator. Start a new line after any trailing comment.
+        end = raw.stmt_location + raw.stmt_len if raw.stmt_len else len(query)
+        return f"{query[:end]}\nLIMIT {limit}"
+    return query
 
 
 def validate_config_permissions(path: Path) -> None:
@@ -114,17 +122,11 @@ def list_databases(config: dict) -> None:
 
 def execute_query(db_config: dict, query: str, limit: Optional[int] = None) -> None:
     """Execute a read-only query against the specified database."""
-    if not is_read_only(query):
-        print("Error: Only read-only queries (SELECT, SHOW, EXPLAIN) are allowed.")
+    try:
+        query = prepare_query(query, limit)
+    except ValueError as exc:
+        print(f"Error: {exc}")
         sys.exit(1)
-
-    if not validate_single_statement(query):
-        print("Error: Multiple statements not allowed. Execute queries separately.")
-        sys.exit(1)
-
-    # Apply limit using regex to avoid false positives from string content
-    if limit and not re.search(r'\bLIMIT\s+\d+', query, re.IGNORECASE):
-        query = f"{query.rstrip(';')} LIMIT {limit}"
 
     conn = None
     try:

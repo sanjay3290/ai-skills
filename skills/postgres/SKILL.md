@@ -14,7 +14,7 @@ Execute safe, read-only queries against configured PostgreSQL databases.
 ## Requirements
 
 - Python 3.8+
-- psycopg2-binary: `pip install -r requirements.txt`
+- psycopg2-binary and pglast: `pip install -r requirements.txt`
 
 ## Setup
 
