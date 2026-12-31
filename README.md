@@ -28,6 +28,7 @@ A collection of portable skills for AI coding assistants. Works with all major A
 
 | Skill | Description |
 |-------|-------------|
+| [job-feed-pagination](skills/job-feed-pagination/) | Check a job importer for duplicate IDs, cursor loops and premature stops using saved pages or a public demo |
 | [postgres](skills/postgres/) | Read-only PostgreSQL queries with defense-in-depth security |
 | [mysql](skills/mysql/) | Read-only MySQL queries with session-level write protection |
 | [mssql](skills/mssql/) | Read-only Microsoft SQL Server queries with query validation security |
